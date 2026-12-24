@@ -1,0 +1,12 @@
+/* Mist stays inside the droplet, while the transition veils open to either side. */
+.drop-mist{pointer-events:none}.mist-drift-a,.mist-drift-b,.mist-drift-c{transform-box:view-box;transform-origin:470px 870px;will-change:transform}
+.mist-drift-a{animation:drop-cloud-a 9s ease-in-out infinite alternate}.mist-drift-b{animation:drop-cloud-b 12s ease-in-out infinite alternate}.mist-drift-c{animation:drop-cloud-c 10s ease-in-out -4s infinite alternate}
+@keyframes drop-cloud-a{from{transform:translate(-33px,3px)}to{transform:translate(38px,-5px)}}@keyframes drop-cloud-b{from{transform:translate(42px,-4px)}to{transform:translate(-45px,7px)}}@keyframes drop-cloud-c{from{transform:translate(-15px,6px);opacity:.65}to{transform:translate(22px,-7px);opacity:1}}
+.cover-mist-curtains{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;overflow:hidden}
+.mist-curtain{position:absolute;top:36%;width:70%;height:58%;pointer-events:none;will-change:transform;display:block}
+.mist-curtain-left{left:-12%}.mist-curtain-right{right:-12%}
+.mist-curtain:before{content:'';position:absolute;inset:-8%;background:radial-gradient(ellipse at 52% 22%,#fffff5cf,transparent 56%),radial-gradient(ellipse at 70% 47%,#fffef5eb,transparent 48%),radial-gradient(ellipse at 31% 61%,#fffff6bd,transparent 51%),radial-gradient(ellipse at 54% 79%,#fffff5ab,transparent 48%);filter:blur(13px);animation:mist-billow 8s ease-in-out infinite alternate}
+.mist-curtain-right:before{animation-direction:alternate-reverse;animation-delay:-3s;transform:scaleX(-1)}
+@keyframes mist-billow{from{translate:-10px 5px;scale:1 .95}to{translate:15px -9px;scale:1.1 1.07}}
+.motion-sleep .mist-drift-a,.motion-sleep .mist-drift-b,.motion-sleep .mist-drift-c,.motion-sleep .mist-curtain:before,.motion-reading .mist-drift-a,.motion-reading .mist-drift-b,.motion-reading .mist-drift-c,.motion-reading .mist-curtain:before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.mist-drift-a,.mist-drift-b,.mist-drift-c,.mist-curtain:before{animation:none!important}.cover-mist-curtains{display:none}}

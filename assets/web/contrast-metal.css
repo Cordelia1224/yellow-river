@@ -1,0 +1,64 @@
+/* Bronze and gold stay legible over the bright river, without a text card. */
+#panel-contrast-return .contrast-data {
+  --stat-bronze: #58482b;
+  --stat-gold: #85551a;
+}
+
+#panel-contrast-return .contrast-data > div + div {
+  border-left-color: #80663380;
+}
+
+#panel-contrast-return .contrast-data p,
+#panel-contrast-return .contrast-data span {
+  color: var(--stat-bronze);
+  text-shadow: 0 1px 1px #fff8dc, 0 0 5px #fff7dcbd;
+}
+
+#panel-contrast-return .contrast-data > div + div p,
+#panel-contrast-return .contrast-data > div + div span {
+  color: #69451e;
+}
+
+#panel-contrast-return .contrast-data strong {
+  color: var(--stat-bronze);
+  -webkit-text-stroke: .45px #4b4128;
+  text-shadow: 0 1px 2px #fff3c780;
+  filter: drop-shadow(0 1px 1px #fff6d6b3);
+}
+
+#panel-contrast-return .contrast-data > div + div strong {
+  color: var(--stat-gold);
+  -webkit-text-stroke: .6px #744716;
+  filter: drop-shadow(0 1px 1px #523513b3);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  #panel-contrast-return .contrast-data strong {
+    background: linear-gradient(112deg, #37432b 2%, #8c7042 24%, #bd9d62 35%, #5b5937 48%, #a78a52 67%, #414d32 91%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+  }
+
+  #panel-contrast-return .contrast-data > div + div strong {
+    background-image: linear-gradient(112deg, #98621d 3%, #e8b64e 22%, #fff0b7 33%, #b98025 47%, #f4cd70 67%, #9a601b 91%);
+  }
+}
+
+/* Small units and captions use solid metal tones for crisp phone rendering. */
+#panel-contrast-return .contrast-data small {
+  color: #58482b;
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 2px #fff5d6;
+}
+
+#panel-contrast-return .contrast-data > div + div small {
+  color: #704817;
+}
+
+#panel-contrast-return .data-context {
+  color: #624a29;
+  text-shadow: 0 1px 2px #fff5d9, 0 0 5px #fff7df9c;
+}

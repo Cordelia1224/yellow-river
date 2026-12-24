@@ -1,0 +1,33 @@
+/* Full-bleed original artwork, kept proportional with SVG slice. */
+.panel-cover .cover-art{inset:0;width:100%;height:100%;max-width:none;left:0;transform:none;overflow:hidden}
+/* A metallic finish with a soft landscape vignette behind the final verse. */
+#panel-ending .copy[data-copy="0"]{isolation:isolate;top:21%;left:5%;right:5%}
+#panel-ending .copy[data-copy="0"]:before{content:'';position:absolute;inset:-85px -12% -90px;z-index:-1;background:radial-gradient(ellipse at center,#163e2bd9 0%,#204b32a8 42%,#204b324d 64%,transparent 77%);pointer-events:none}
+#panel-ending .copy[data-copy="0"]>p{font-family:RiverDisplay,var(--song)!important;font-size:clamp(24px,5.4vw,33px);line-height:2.15;letter-spacing:.055em;color:#f0cc76;background:linear-gradient(112deg,#b8892c 0%,#f8dfa1 17%,#fff3c5 29%,#cf9b3c 39%,#f8df99 52%,#fff0bc 65%,#bc8730 79%,#f8dfa1 94%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.2px #b58b42;filter:drop-shadow(0 1px 1px #163a22) drop-shadow(0 0 9px #173e2999);text-shadow:none;text-wrap:balance}
+/* Physical side rollers and brocade mounting surround an accessible reading area. */
+dialog{width:min(730px,calc(100% - 14px));height:min(89svh,920px);max-height:none;max-width:none;padding:0;border:0;border-radius:0;background:transparent url('../final/scroll-silk-v7.webp') center/100% 100% no-repeat;overflow:visible;box-shadow:none;filter:drop-shadow(0 18px 34px #143b2370);animation:silk-open .5s cubic-bezier(.16,.76,.23,1)}
+dialog:before,dialog:after{display:none}
+dialog::backdrop{background:#183927a8;backdrop-filter:blur(7px)}
+.scroll-content{position:absolute;inset:21.5% 14.3% 20.2%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ab9562 transparent;padding:0 5px 12px 0;mask-image:linear-gradient(#000 calc(100% - 10px),transparent)}
+.scroll-content::-webkit-scrollbar{width:3px}.scroll-content::-webkit-scrollbar-thumb{background:#b6a171;border-radius:5px}
+dialog .eyebrow{font-size:12px;line-height:1.8;color:#9b782f;letter-spacing:.17em;margin:0}
+dialog h3{font-family:RiverDisplay,var(--song)!important;font-size:clamp(24px,4.9vw,32px);line-height:1.6;color:#315a39;margin:12px 0 19px;letter-spacing:.025em}
+#modal-body{font-size:17px;line-height:1.95;color:#3f583d;overflow-wrap:anywhere}
+#modal-body a{color:#4d6c43}.notice,.source-list{font-size:13px;color:#6e7a5d}.notice{border-color:#a9925e55}.close-modal{top:15.6%;right:13.4%;width:33px;height:33px;padding:0;display:grid;place-items:center;line-height:1;font-size:27px;border:1px solid #b79a56;border-radius:50%;background:#faf2deeb;color:#536e45;z-index:5;box-shadow:0 1px 5px #3c563328}
+@keyframes silk-open{from{opacity:0;transform:scaleX(.12)}to{opacity:1;transform:scaleX(1)}}
+@media(max-width:430px){#panel-ending .copy[data-copy="0"]>p{font-size:clamp(22px,5.65vw,25px);letter-spacing:.025em;line-height:2.15}.scroll-content{inset:21.5% 13.7% 20.2%;padding-right:4px}#modal-body{font-size:16px}dialog h3{font-size:24px;line-height:1.65}dialog .eyebrow{font-size:11px}.close-modal{width:30px;height:30px;font-size:25px}.notice,.source-list{font-size:12px}}
+@media(max-height:700px){#panel-ending .copy[data-copy="0"]{top:20%}#panel-ending .copy[data-copy="0"]>p{font-size:clamp(21px,5.5vw,26px);line-height:2}dialog{height:93svh}dialog h3{margin:8px 0 13px;font-size:23px}#modal-body{font-size:15px;line-height:1.9}}
+@media(prefers-reduced-motion:reduce){dialog{animation:none}}
+/* A continuous tint across the landscape avoids a separate panel around the verse. */
+#panel-ending .copy[data-copy="0"]:before{position:fixed;inset:0;background:linear-gradient(180deg,#173e2c55 0%,#244c3540 33%,#244c3517 52%,transparent 69%)}
+
+/* Wide windows retain the entire title and droplet, with paper filling the sides. */
+.panel-cover.cover-wide .cover-paper{overflow:hidden;background:#f6f8ef}
+.panel-cover.cover-wide .cover-paper:before{content:'';position:absolute;inset:-35px;background:linear-gradient(#f7faf1d9,#f4f8eddc),url('../final/cover.webp') center/cover no-repeat;filter:blur(24px);pointer-events:none}
+
+/* Field photographs retain their full frame inside the existing silk scroll. */
+#modal-body .field-photo{margin:0 0 22px}
+#modal-body .field-photo-link{display:flex;justify-content:center;padding:5px;background:#fbf8ed;border:1px solid #b6a06a70}
+#modal-body .field-photo-image{display:block;width:auto;max-width:100%;height:auto;max-height:48svh;object-fit:contain;object-position:center;margin:0}
+#modal-body .field-photo figcaption{padding:8px 2px 0;text-align:center;font:400 13px/1.8 var(--song);letter-spacing:.035em;color:#6b5737}
+#modal-body .field-photo figcaption span{display:block;font-size:11px;color:#718064;letter-spacing:.015em}
