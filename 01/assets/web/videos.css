@@ -1,0 +1,18 @@
+.video-main{max-width:1000px;margin:auto;padding:0 18px}
+.video-main .report-intro{margin-bottom:36px}
+.film{scroll-margin-top:82px;margin:0 auto 48px;padding-top:14px;border-top:1px solid #8d9c7944}
+.film-heading{display:flex;align-items:baseline;gap:14px;margin:0 0 18px}
+.film-order{font:400 26px/1.4 RiverSong,"Songti SC",serif;color:#967039}
+.film-heading h2{font-weight:400;font-size:25px;line-height:1.6;margin:0}
+.film-duration{margin-left:auto;font:13px/1.8 RiverSong,"Songti SC",serif;color:#6a735e;white-space:nowrap}
+.portrait-frame{max-width:360px;margin:auto}
+.landscape-frame{width:100%}
+video{display:block;width:100%;height:auto;background:#14281c;object-fit:contain;border-radius:3px;box-shadow:0 8px 30px #203c2914}
+.portrait-frame video{aspect-ratio:720/1280}
+.landscape-frame video{aspect-ratio:16/9}
+video:focus-visible{outline:2px solid #92713e;outline-offset:5px}
+@media(max-width:480px){.video-main{padding:0 14px}.film{margin-bottom:36px}.film-heading{gap:10px}.film-heading h2{font-size:23px}.film-order{font-size:23px}.film-duration{font-size:12px}.portrait-frame{max-width:100%}}
+
+.page-links a{white-space:nowrap}
+@media(max-width:350px){.report-nav{gap:6px;padding:12px 9px}.report-nav>a{font-size:14px}.page-links{gap:8px}}
+.portrait-frame{max-width:min(360px,43svh)}

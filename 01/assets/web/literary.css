@@ -1,0 +1,107 @@
+@font-face{
+  font-family:RiverWenKai;
+  src:url('../fonts/river-wenkai.woff') format('woff');
+  font-style:normal;font-weight:400;font-display:swap;
+}
+:root{
+  --song:RiverWenKai,"KaiTi","STKaiti",serif;
+  --micro-song:RiverSong,"Songti SC","SimSun",serif;
+}
+body,button,input,textarea,select,h1,h2,h3,h4,p,strong,small,span,b,em,i,blockquote,a,footer,dialog{font-family:var(--song)!important}
+#story-panels .scene-panel *,#modal *{font-family:var(--song)!important}
+#panel-ending .copy[data-copy="0"]>p{font-family:var(--song)!important}
+
+/* Small instructions retain the original crisp type, including their children. */
+.eyebrow,.journey-hint,.scene-caption,.interaction-hint,.art-label,
+.scroll-art-caption,.comparison-hint,.comparison>small,.notice,.source-list,
+.field-photo figcaption,.field-gallery-controls,.field-gallery-hint,
+.wish-form small,.wish-area>p,.signature-area small,#toast{
+  --song:var(--micro-song);
+  font-family:var(--song)!important;
+}
+
+/* Each hotspot has one horizontal photo strip inside its silk scroll. */
+#modal-body .field-gallery{margin:0 0 22px;min-width:0}
+#modal-body .field-gallery-track{
+  display:flex;gap:0;width:100%;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  scrollbar-width:none;border-radius:2px;touch-action:pan-x pan-y;
+}
+#modal-body .field-gallery-track::-webkit-scrollbar{display:none}
+#modal-body .field-gallery-track>.field-photo{
+  flex:0 0 100%;min-width:0;width:100%;margin:0;
+  scroll-snap-align:start;scroll-snap-stop:always;
+}
+#modal-body .field-gallery .field-photo-link{
+  height:clamp(150px,27svh,260px);padding:4px;
+  align-items:center;background:#faf7ea;
+}
+#modal-body .field-gallery .field-photo-image{
+  width:100%;height:100%;max-height:none;object-fit:contain;
+}
+#modal-body .field-gallery .field-photo figcaption{padding:9px 4px 2px;line-height:1.7}
+#modal-body .field-gallery-controls{
+  display:flex;align-items:center;justify-content:center;gap:22px;
+  margin:10px auto 0;color:#725d35;font-size:12px;
+}
+#modal-body .field-gallery-controls button{
+  width:36px;height:36px;display:grid;place-items:center;
+  border:1px solid #a28b545e;border-radius:50%;padding:0;
+  background:#fbf8ec;color:#69572e;font-size:23px;line-height:1;
+}
+#modal-body .field-gallery-controls button:disabled{opacity:.3;cursor:default}
+#modal-body .field-gallery-position{min-width:42px;text-align:center;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+#modal-body .field-gallery-hint{font-size:11px;line-height:1.7;text-align:center;color:#718064;margin:6px 0 0}
+
+/* Milestone years keep the original formal numerals and gold finish. */
+#story-panels .scene-panel .year-node strong,
+#story-panels .scene-panel .river-node strong,
+#story-panels .scene-panel .policy-pair strong,
+#story-panels .scene-panel .contrast-data strong,
+#story-panels .panel-cover .cover-intro>span{
+  font-family:RiverDate,RiverSong,"Songti SC","SimSun",serif!important;
+  font-weight:400;font-variant-numeric:lining-nums tabular-nums;
+}
+#story-panels .scene-panel .year-node strong,
+#story-panels .scene-panel .policy-pair strong{
+  color:#9d772b;text-shadow:0 1px 1px #fff2ce;
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  #story-panels .scene-panel .year-node strong,
+  #story-panels .scene-panel .policy-pair strong{
+    background:linear-gradient(135deg,#765013,#d4af56 30%,#fff0b6 43%,#ad812b 55%,#7d5519 90%);
+    background-clip:text;-webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;text-shadow:none;
+    filter:drop-shadow(0 1px 0 #fff7d2);
+  }
+}
+
+/* The complete credits stay in normal flow on short phone screens. */
+#panel-ending .copy[data-copy="1"]{
+  top:max(52px,8svh);bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;overscroll-behavior-y:contain;
+  padding-bottom:18px;scrollbar-width:thin;
+}
+#panel-ending .production-credits{
+  max-width:450px;margin:22px auto 0;padding-top:16px;
+  border-top:1px solid #93a67b44;text-align:left;color:#3d5d3b;
+}
+#panel-ending .production-credits h3{font-size:16px;letter-spacing:.12em;margin:0 0 9px;text-align:center}
+#panel-ending .production-credits .credit-roles{
+  display:grid;grid-template-columns:1fr;gap:5px 0;
+  font-size:14px;line-height:1.8;letter-spacing:0;
+}
+#panel-ending .credit-roles span:last-child{grid-column:1/-1}
+#panel-ending .production-credits .copyright-note{
+  --song:var(--micro-song);margin-top:10px;font-size:11px;
+  line-height:1.8;text-align:center;color:#586c4b;
+}
+#panel-ending .signature-area small{color:#586c4b}
+
+#panel-ending .related-links button[data-content="video"] span {
+  font-size:clamp(17px,5.45vw,24px);
+  letter-spacing:0;
+  white-space:nowrap;
+}
+#panel-ending .related-links button[data-content="video"] b {top:50%;transform:translateY(-50%);right:2%}
+#panel-ending .related-links em {color:#526847}

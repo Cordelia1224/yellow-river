@@ -1,0 +1,5 @@
+LXGW WenKai by the LXGW WenKai Project Authors.
+Source: https://github.com/lxgw/LxgwWenKai
+Font provided under SIL Open Font License 1.1 (see WENKAI-OFL.txt).
+This website embeds a WOFF subset for its text and common GB2312 characters.
+Internal font names in this subset were changed to River WenKai Web.

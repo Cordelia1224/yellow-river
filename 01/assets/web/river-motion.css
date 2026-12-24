@@ -1,0 +1,44 @@
+/* Water, air and the nearest bank move; reading copy keeps its fixed anchor. */
+#river-life,.compare-life{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;display:block}
+#river-life{z-index:1}.compare-life{z-index:0}.comparison>img{z-index:0}.comparison .dry-picture{z-index:1}.comparison .compare-tag,.comparison .compare-divider,.comparison .comparison-hint,.comparison>small{z-index:2}
+.river-foreground{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s linear;overflow:hidden}
+.reed-depth{position:absolute;bottom:-7%;width:33%;max-width:240px;will-change:transform}
+.reed-depth img{display:block;width:100%;height:auto;transform-origin:28% 100%;animation:reed-breeze 7.5s ease-in-out infinite}
+.reed-near{left:-9%;transform:translateY(var(--near-y,0));opacity:.8}
+.reed-far{right:-13%;width:24%;max-width:185px;transform:translateY(var(--far-y,0)) scaleX(-1);opacity:.5;filter:blur(.35px)}
+.reed-far img{animation-duration:10s;animation-delay:-3s}
+@keyframes reed-breeze{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.7deg)}}
+.drop-life{pointer-events:none}.drop-current{opacity:.4;animation:drop-current 11s linear infinite}.drop-sheen{opacity:.24;animation:drop-light 7s ease-in-out infinite;transform-origin:470px 1080px}.cover-breath{transform-box:fill-box;transform-origin:center;animation:drop-breath 4.8s ease-in-out infinite}
+@keyframes drop-current{to{stroke-dashoffset:-410}}@keyframes drop-light{0%,20%,100%{transform:translateX(-170px);opacity:0}44%{opacity:.30}72%{transform:translateX(260px);opacity:0}}@keyframes drop-breath{50%{transform:scale(1.07,.94)}}
+.water-impact{display:none}
+.scene-panel .river-node.is-lit strong{background-size:230% 100%;animation:date-foil 1.2s cubic-bezier(.2,.75,.3,1) both}
+@keyframes date-foil{from{background-position:100% 0;filter:drop-shadow(0 0 6px #fff0a6)}to{background-position:0 0;filter:drop-shadow(0 1px 0 #fff7d2)}}
+.node-touched{filter:drop-shadow(0 0 7px #f7df95)}
+.comparison .compare-divider>b{width:46px;height:54px;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 2px 7px #537f5670);transition:filter .25s,scale .25s}
+.compare-divider>b>svg{display:block;width:33px;height:42px}.comparison.is-dragging .compare-divider>b{scale:1.15;filter:drop-shadow(0 0 9px #fcf1b9)}.comparison .compare-divider{background:linear-gradient(transparent,#fff9d4 9%,#fff9d4 91%,transparent)}
+.swan-water-touch{position:absolute;z-index:7;pointer-events:auto;transform:translate(-50%,-50%);width:38px;height:38px;border:1px solid #fff7ca;border-radius:50%;background:#f9f7db33;color:#315d40;display:grid;place-items:center;box-shadow:0 0 0 6px #fffbdd1c;transition:opacity .2s}
+.swan-water-touch>i{width:9px;height:9px;border:1px solid #ad9552;border-radius:50%;background:#fff5c2;box-shadow:0 0 12px #fff2ab}.swan-water-touch:before{content:'';position:absolute;inset:-6px;border:1px solid #fff8cc88;border-radius:50%;animation:touch-water 3.6s ease-out infinite}.swan-water-touch>span{position:absolute;top:46px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.08em;color:#4c704b;text-shadow:0 1px 3px #ffffef,0 0 12px #ffffef}
+@keyframes touch-water{from{transform:scale(.7);opacity:.6}to{transform:scale(1.55);opacity:0}}
+/* The two physical rollers slide apart while the central silk unfurls. */
+dialog{background:none!important;animation:none!important}
+.scroll-decoration{position:absolute;inset:0;pointer-events:none}
+.scroll-decoration i{position:absolute;top:0;height:100%;display:block;background-image:url('../final/scroll-silk-v7.webp');background-repeat:no-repeat}
+.scroll-middle{left:0;width:100%;background-size:100% 100%;clip-path:inset(0 12.8%);animation:silk-middle .68s cubic-bezier(.18,.8,.22,1) both}
+.scroll-roll{width:13%;background-size:769.231% 100%;z-index:1}.roll-left{left:0;background-position:left top;animation:roll-left .68s cubic-bezier(.18,.8,.22,1) both}.roll-right{right:0;background-position:right top;animation:roll-right .68s cubic-bezier(.18,.8,.22,1) both}
+dialog[open] .scroll-content{animation:scroll-reading .85s ease-out both}dialog[open]>.close-modal{animation:scroll-reading .75s ease-out both}
+@keyframes silk-middle{from{clip-path:inset(0 48.5%)}to{clip-path:inset(0 12.8%)}}@keyframes roll-left{from{transform:translateX(270%)}to{transform:translateX(0)}}@keyframes roll-right{from{transform:translateX(-270%)}to{transform:translateX(0)}}@keyframes scroll-reading{0%,55%{opacity:0}100%{opacity:1}}
+/* Character reveal and a final vermilion seal also carry into the exported card. */
+.wish-card{padding:30px 15px 95px;min-height:360px;overflow:hidden}.wish-writing{font-family:RiverDisplay,var(--song)!important;font-size:25px;line-height:1.9;position:relative;z-index:1}.wish-writing>span{display:inline;opacity:0;animation:ink-arrive .24s ease-out var(--letter-delay,0ms) forwards;color:inherit;font-size:inherit;font-family:inherit!important;margin:0}
+.wish-card>small{position:relative;z-index:1;animation:ink-arrive .4s ease-out var(--writing-time,1s) both}
+.wish-seal{position:absolute;right:22px;bottom:20px;width:55px;height:55px;padding:4px;display:grid;grid-template-columns:1fr 1fr;align-content:center;line-height:1;gap:1px;border:2px solid #9e4a35;color:#9e4a35;background:#fff4df29;font-size:21px;transform:rotate(-8deg);animation:seal-land .5s cubic-bezier(.2,.7,.2,1) var(--writing-time,1s) both}
+.wish-seal:before{content:'';position:absolute;inset:2px;border:1px solid #9e4a35aa;pointer-events:none}.wish-seal>span{font-family:RiverDisplay,var(--song)!important;display:block;font-size:21px;line-height:1.1}
+@keyframes ink-arrive{from{opacity:0;filter:blur(.7px)}to{opacity:1;filter:blur(0)}}@keyframes seal-land{0%{opacity:0;transform:rotate(-8deg) scale(1.5)}45%{opacity:.9;transform:rotate(-8deg) scale(.96)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+.motion-sleep .reed-depth img,.motion-sleep .drop-current,.motion-sleep .drop-sheen,.motion-sleep .cover-breath,.motion-sleep .swan-water-touch:before{animation-play-state:paused}
+@media(max-width:430px){.reed-depth{width:38%}.reed-near{left:-11%}.reed-far{right:-16%;width:27%}.swan-water-touch{width:33px;height:33px}.swan-water-touch>span{font-size:11px;top:41px}.wish-writing{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#river-life,.compare-life{display:none}.reed-depth img,.drop-current,.drop-sheen,.cover-breath,.swan-water-touch:before,.river-node.is-lit strong,.scroll-middle,.scroll-roll,.scroll-content,.wish-writing>span,.wish-seal,.wish-card>small{animation:none!important}.wish-writing>span,.wish-seal,.wish-card>small{opacity:1}.roll-left,.roll-right{transform:none}.scroll-middle{clip-path:inset(0 12.8%)}}
+
+.motion-reading .reed-depth img,.motion-reading .drop-current,.motion-reading .drop-sheen,.motion-reading .cover-breath,.motion-reading .swan-water-touch:before{animation-play-state:paused}
+.scene-panel .copy>.attribution{font-size:14px;line-height:1.9;letter-spacing:.03em;max-width:25em;margin:0 auto 18px!important;color:#647950}
+.scene-panel .copy>.attribution>span{display:inline;font-size:inherit;margin:0;color:inherit}
+.wish-writing{white-space:pre-line}.wish-card:before,.wish-card:after{display:none}
+@media(max-width:430px){.scene-panel .copy>.attribution{font-size:13px}}
